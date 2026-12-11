@@ -7,10 +7,9 @@ import {
   FileText,
 } from '@phosphor-icons/react'
 
-// Update these with your real links
 const GITHUB_URL = 'https://github.com/NeelMoradiya196'
-const LINKEDIN_URL = 'https://linkedin.com'
-const EMAIL = 'contact@neelmoradiya.dev'
+const LINKEDIN_URL = 'https://www.linkedin.com/in/neel-moradiya-8745492a3'
+const EMAIL = 'moradiyaneel408@gmail.com'
 
 const socials = [
   { label: 'GitHub', href: GITHUB_URL, icon: GithubLogo, external: true },
