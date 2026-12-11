@@ -23,32 +23,18 @@ export const projects = [
     featured: true,
   },
   {
-    title: 'Automation Proposal',
-    description: 'End-to-end pipeline that segments 183,245 desktop-activity events with a gradient-boosting model (F1 0.905), finds which processes take the most time, and automates the biggest one with a human-in-the-loop Playwright bot. Includes a Gemini agent that triages leave applications.',
-    stack: ['Python', 'scikit-learn', 'Playwright', 'PaddleOCR', 'Gemini'],
-    repo: 'https://github.com/NeelMoradiya196/automation-proposal',
-    featured: true,
-  },
-  {
     title: 'Sourced',
     description: 'Gets a short research brief on any topic by pulling sources from Wikipedia, World Bank data and research papers, then checks every number against the passage it cites. 103 of 103 numbers traced to a source across 25 test topics.',
     stack: ['Python', 'Gemini', 'World Bank API', 'OpenAlex'],
     repo: 'https://github.com/NeelMoradiya196/research-brief',
     demo: 'https://research-brief-yz3o.onrender.com/',
+    featured: true,
   },
   {
-    title: 'QTextEditor',
-    description: 'Feature-rich text editor with syntax highlighting, find-and-replace, and tabbed editing built from scratch using Qt framework.',
-    stack: ['C++17', 'Qt'],
-  },
-  {
-    title: 'RC Car',
-    description: 'Computer vision-controlled RC car with lane detection and obstacle avoidance using OpenCV image processing pipeline.',
-    stack: ['Python', 'OpenCV'],
-  },
-  {
-    title: 'Finance Tracker',
-    description: 'Personal finance management tool with transaction categorization, budget tracking, and visual analytics dashboard.',
-    stack: ['SQL', 'FastAPI', 'Python'],
+    title: 'Automation Proposal',
+    description: 'End-to-end pipeline that segments 183,245 desktop-activity events with a gradient-boosting model (F1 0.905), finds which processes take the most time, and automates the biggest one with a human-in-the-loop Playwright bot. Includes a Gemini agent that triages leave applications.',
+    stack: ['Python', 'scikit-learn', 'Playwright', 'PaddleOCR', 'Gemini'],
+    repo: 'https://github.com/NeelMoradiya196/automation-proposal',
+    featured: true,
   },
 ]
