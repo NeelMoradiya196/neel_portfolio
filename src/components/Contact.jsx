@@ -5,20 +5,20 @@ const socials = [
   {
     icon: EnvelopeSimple,
     label: 'Email',
-    href: 'mailto:contact@neelmoradiya.dev',
+    href: 'mailto:moradiyaneel408@gmail.com',
     display: 'Get in touch via email',
   },
   {
     icon: GithubLogo,
     label: 'GitHub',
-    href: 'https://github.com',
-    display: 'github.com',
+    href: 'https://github.com/NeelMoradiya196',
+    display: 'github.com/NeelMoradiya196',
   },
   {
     icon: LinkedinLogo,
     label: 'LinkedIn',
-    href: 'https://linkedin.com',
-    display: 'linkedin.com',
+    href: 'https://www.linkedin.com/in/neel-moradiya-8745492a3',
+    display: 'linkedin.com/in/neel-moradiya',
   },
 ]
 
