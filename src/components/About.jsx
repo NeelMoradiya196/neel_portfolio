@@ -4,7 +4,7 @@ import { GraduationCap, Brain, TreeStructure } from '@phosphor-icons/react'
 const highlights = [
   { icon: GraduationCap, label: 'Pre-Final Year B.Tech IT', detail: 'KJ Somaiya Institute of Technology' },
   { icon: Brain, label: 'Data Science, ML & AI', detail: 'Python, EDA, Predictive Modeling' },
-  { icon: TreeStructure, label: 'Python & ML Pipelines', detail: 'Pandas, NumPy, PyTorch, TensorFlow' },
+  { icon: TreeStructure, label: 'Python & ML Pipelines', detail: 'Pandas, NumPy, Matplotlib, SciPy' },
 ]
 
 export default function About() {
