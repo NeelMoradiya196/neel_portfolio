@@ -13,9 +13,11 @@ export const projects = [
     featured: true,
   },
   {
-    title: 'Process Mining',
-    description: 'Automated process discovery from document workflows using OCR extraction, event log generation, and conformance checking with scikit-learn.',
-    stack: ['Python', 'scikit-learn', 'PaddleOCR', 'Playwright'],
+    title: 'Sawal Jawab',
+    description: 'Campus FAQ agent that answers from college documents using retrieval-augmented generation. It cites the file and page behind every answer and says "I don\'t know" when the documents don\'t cover the question. Answered 34 of 35 test questions and refused all 5 unanswerable ones.',
+    stack: ['Python', 'TypeScript', 'RAG', 'Gemini'],
+    repo: 'https://github.com/NeelMoradiya196/sawal_jawab',
+    demo: 'https://sawal-jawab-rzn7.onrender.com/',
     featured: true,
   },
   {
