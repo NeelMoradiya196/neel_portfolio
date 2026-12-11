@@ -1,7 +1,7 @@
 import { projects } from '../data/projects'
 import SpotlightCard from './SpotlightCard'
 import ScrollReveal from './ScrollReveal'
-import { ArrowUpRight, CircleNotch } from '@phosphor-icons/react'
+import { ArrowUpRight, GithubLogo } from '@phosphor-icons/react'
 
 export default function Projects() {
   return (
@@ -28,16 +28,18 @@ export default function Projects() {
                           Live
                         </span>
                       )}
-                      <a
-                        href="#"
-                        className="size-8 flex items-center justify-center rounded-full
-                                   border border-[var(--color-line)]
-                                   hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]
-                                   transition-colors"
-                        aria-label={`View ${project.title}`}
-                      >
-                        <ArrowUpRight size={16} />
-                      </a>
+                      {!project.repo && (
+                        <a
+                          href="#"
+                          className="size-8 flex items-center justify-center rounded-full
+                                     border border-[var(--color-line)]
+                                     hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]
+                                     transition-colors"
+                          aria-label={`View ${project.title}`}
+                        >
+                          <ArrowUpRight size={16} />
+                        </a>
+                      )}
                     </div>
                   </div>
 
@@ -57,6 +59,40 @@ export default function Projects() {
                       </span>
                     ))}
                   </div>
+
+                  {(project.repo || project.demo) && (
+                    <div className="flex flex-wrap gap-3 mt-5">
+                      {project.repo && (
+                        <a
+                          href={project.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium
+                                     bg-[var(--color-ink)] text-[var(--color-paper)] shadow-md
+                                     hover:opacity-90 transition-opacity active:scale-[0.98]"
+                        >
+                          <GithubLogo size={18} weight="fill" />
+                          View source
+                          <ArrowUpRight size={14} weight="bold" />
+                        </a>
+                      )}
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium
+                                     border border-[var(--color-accent-glow)] bg-[var(--color-surface)]
+                                     text-[var(--color-accent)] hover:border-[var(--color-accent)]
+                                     transition-colors active:scale-[0.98]"
+                        >
+                          <span className="size-2 rounded-full bg-emerald-500" />
+                          Live demo
+                          <ArrowUpRight size={14} weight="bold" />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </SpotlightCard>
               </ScrollReveal>
             ))}
