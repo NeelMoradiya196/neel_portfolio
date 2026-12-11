@@ -1,10 +1,9 @@
 import ScrollReveal from './ScrollReveal'
-import { GraduationCap, Brain, Flask, ChartLineUp } from '@phosphor-icons/react'
+import { GraduationCap, Brain, ChartLineUp } from '@phosphor-icons/react'
 
 const highlights = [
   { icon: GraduationCap, label: 'Pre-Final Year B.Tech IT', detail: 'KJ Somaiya Institute of Technology' },
   { icon: Brain, label: 'Data Science, ML & AI', detail: 'Python, EDA, Predictive Modeling' },
-  { icon: Flask, label: 'RehabTrack', detail: 'Live project with Medical College' },
   { icon: ChartLineUp, label: 'Real Datasets', detail: 'Exploration & Pattern Discovery' },
 ]
 
@@ -40,7 +39,9 @@ export default function About() {
               <ScrollReveal
                 key={h.label}
                 delay={i + 2}
-                className="glass-panel rounded-2xl p-5 flex flex-col gap-3"
+                className={`glass-panel rounded-2xl p-5 flex flex-col gap-3 ${
+                  highlights.length % 2 === 1 && i === highlights.length - 1 ? 'col-span-2' : ''
+                }`}
               >
                 <h.icon size={24} weight="duotone" className="text-[var(--color-accent)]" />
                 <div>
