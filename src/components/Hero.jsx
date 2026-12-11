@@ -37,8 +37,7 @@ export default function Hero() {
             className="rise mt-6 text-base sm:text-lg text-[var(--color-muted)] leading-relaxed max-w-[58ch]"
             style={{ '--i': 2 }}
           >
-            Data science explorer building ML models,
-            mining real-world datasets, and shipping software.
+            Pre-Final Year @ KJSIT | Information Technology | Data Science | Python, ML
           </p>
 
           {/* CTAs */}
