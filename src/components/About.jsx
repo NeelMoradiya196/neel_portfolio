@@ -2,8 +2,8 @@ import ScrollReveal from './ScrollReveal'
 import { GraduationCap, Brain, Flask, ChartLineUp } from '@phosphor-icons/react'
 
 const highlights = [
-  { icon: GraduationCap, label: 'B.Tech IT', detail: 'KJ Somaiya Institute of Technology' },
-  { icon: Brain, label: 'Data Science & ML', detail: 'Mining, Statistical Math, Modeling' },
+  { icon: GraduationCap, label: 'Pre-Final Year B.Tech IT', detail: 'KJ Somaiya Institute of Technology' },
+  { icon: Brain, label: 'Data Science, ML & AI', detail: 'Python, EDA, Predictive Modeling' },
   { icon: Flask, label: 'RehabTrack', detail: 'Live project with Medical College' },
   { icon: ChartLineUp, label: 'Real Datasets', detail: 'Exploration & Pattern Discovery' },
 ]
@@ -20,15 +20,17 @@ export default function About() {
           {/* Bio */}
           <ScrollReveal delay={1} className="md:col-span-7">
             <p className="text-base md:text-lg text-[var(--color-muted)] leading-relaxed max-w-[62ch]">
-              I am an Information Technology undergraduate at KJ Somaiya Institute of
-              Technology with a keen interest in data science, exploring and working with real-life
-              datasets, data mining, statistical mathematics, and machine learning models.
+              I am a Pre-Final Year Information Technology undergraduate at KJ Somaiya Institute of
+              Technology, with a focus on Data Science, Machine Learning, and Artificial
+              Intelligence. My technical experience includes Python programming, data analysis,
+              data preprocessing, exploratory data analysis, machine learning model development,
+              and application development.
             </p>
             <p className="mt-4 text-base md:text-lg text-[var(--color-muted)] leading-relaxed max-w-[62ch]">
-              I love turning raw, complex data into meaningful insights and practical tools.
-              Currently, I am working on RehabTrack, a live wearable rehabilitation device project in
-              collaboration with my HOD and KJ Somaiya Medical College, integrating IoT sensors with
-              ML-driven motion tracking to support physiotherapy recovery.
+              Through academic projects and internship experience, I have applied these skills to
+              real-world datasets, developed predictive models, and implemented technology-driven
+              solutions. I bring a strong foundation in analytical problem-solving, technical
+              implementation, and collaborative development.
             </p>
           </ScrollReveal>
 
