@@ -21,9 +21,11 @@ export const projects = [
     featured: true,
   },
   {
-    title: 'Knowledge Assistant',
-    description: 'RAG-powered knowledge retrieval system with document ingestion, vector embeddings, and conversational interface built on FastAPI.',
-    stack: ['LLMs', 'RAG', 'FastAPI', 'Python'],
+    title: 'Review Sifter',
+    description: 'Turns piles of customer reviews into themes, sentiment, urgent issues and reply drafts. Just copy and paste the reviews in any language or format. Personal data is masked before it reaches the AI. 100% sentiment accuracy on the labelled test set.',
+    stack: ['Python', 'Gemini', 'NLP', 'k-means'],
+    repo: 'https://github.com/NeelMoradiya196/review-summariser',
+    demo: 'https://review-sifter.onrender.com/',
     featured: true,
   },
   {
