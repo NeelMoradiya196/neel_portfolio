@@ -107,16 +107,18 @@ export default function Projects() {
                 <SpotlightCard className="p-5 h-full flex flex-col">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="text-base font-semibold tracking-tight">{project.title}</h3>
-                    <a
-                      href="#"
-                      className="size-7 shrink-0 flex items-center justify-center rounded-full
-                                 border border-[var(--color-line)]
-                                 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]
-                                 transition-colors"
-                      aria-label={`View ${project.title}`}
-                    >
-                      <ArrowUpRight size={14} />
-                    </a>
+                    {!project.repo && (
+                      <a
+                        href="#"
+                        className="size-7 shrink-0 flex items-center justify-center rounded-full
+                                   border border-[var(--color-line)]
+                                   hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]
+                                   transition-colors"
+                        aria-label={`View ${project.title}`}
+                      >
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )}
                   </div>
 
                   <p className="mt-2 text-xs text-[var(--color-muted)] leading-relaxed flex-1">
@@ -135,6 +137,40 @@ export default function Projects() {
                       </span>
                     ))}
                   </div>
+
+                  {(project.repo || project.demo) && (
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      {project.repo && (
+                        <a
+                          href={project.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium
+                                     bg-[var(--color-ink)] text-[var(--color-paper)] shadow-md
+                                     hover:opacity-90 transition-opacity active:scale-[0.98]"
+                        >
+                          <GithubLogo size={15} weight="fill" />
+                          View source
+                          <ArrowUpRight size={12} weight="bold" />
+                        </a>
+                      )}
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium
+                                     border border-[var(--color-accent-glow)] bg-[var(--color-surface)]
+                                     text-[var(--color-accent)] hover:border-[var(--color-accent)]
+                                     transition-colors active:scale-[0.98]"
+                        >
+                          <span className="size-1.5 rounded-full bg-emerald-500" />
+                          Live demo
+                          <ArrowUpRight size={12} weight="bold" />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </SpotlightCard>
               </ScrollReveal>
             ))}
