@@ -99,7 +99,7 @@ export default function Projects() {
         </div>
 
         {/* Other projects */}
-        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {projects
             .filter((p) => !p.featured)
             .map((project, i) => (
