@@ -30,9 +30,11 @@ export const projects = [
     featured: true,
   },
   {
-    title: 'Chatroom',
-    description: 'Real-time messaging application with authentication, message persistence, and push notifications built natively for Android.',
-    stack: ['Kotlin', 'Jetpack Compose', 'Firebase'],
+    title: 'Sourced',
+    description: 'Gets a short research brief on any topic by pulling sources from Wikipedia, World Bank data and research papers, then checks every number against the passage it cites. 103 of 103 numbers traced to a source across 25 test topics.',
+    stack: ['Python', 'Gemini', 'World Bank API', 'OpenAlex'],
+    repo: 'https://github.com/NeelMoradiya196/research-brief',
+    demo: 'https://research-brief-yz3o.onrender.com/',
   },
   {
     title: 'QTextEditor',
