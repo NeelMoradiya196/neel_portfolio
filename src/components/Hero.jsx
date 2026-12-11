@@ -1,5 +1,23 @@
 import GlassOrb from './GlassOrb'
-import { ArrowDown } from '@phosphor-icons/react'
+import {
+  ArrowRight,
+  GithubLogo,
+  LinkedinLogo,
+  EnvelopeSimple,
+  FileText,
+} from '@phosphor-icons/react'
+
+// Update these with your real links
+const GITHUB_URL = 'https://github.com/NeelMoradiya196'
+const LINKEDIN_URL = 'https://linkedin.com'
+const EMAIL = 'contact@neelmoradiya.dev'
+
+const socials = [
+  { label: 'GitHub', href: GITHUB_URL, icon: GithubLogo, external: true },
+  { label: 'LinkedIn', href: LINKEDIN_URL, icon: LinkedinLogo, external: true },
+  { label: 'Email', href: `mailto:${EMAIL}`, icon: EnvelopeSimple, external: false },
+  { label: 'Resume', href: '/resume/Neel_Moradiya_Resume.pdf', icon: FileText, external: true },
+]
 
 export default function Hero() {
   return (
@@ -48,18 +66,41 @@ export default function Hero() {
                          bg-[var(--color-accent)] text-[var(--color-paper)] font-medium
                          hover:opacity-90 transition-opacity active:scale-[0.98]"
             >
-              View Projects
+              Explore My Work
+              <ArrowRight size={18} weight="bold" />
             </a>
             <a
-              href="/resume/Neel_Moradiya_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full
+              href="#contact"
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full
                          border border-[var(--color-line)] text-[var(--color-ink)] font-medium
                          hover:border-[var(--color-accent)] transition-colors active:scale-[0.98]"
             >
-              Resume
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping motion-reduce:hidden" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              </span>
+              Open to Internships
             </a>
+          </div>
+
+          {/* Social icons */}
+          <div className="rise flex items-center gap-3 mt-6" style={{ '--i': 4 }}>
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                title={s.label}
+                aria-label={s.label}
+                target={s.external ? '_blank' : undefined}
+                rel={s.external ? 'noopener noreferrer' : undefined}
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full
+                           border border-[var(--color-line)] text-[var(--color-muted)]
+                           hover:text-[var(--color-accent)] hover:border-[var(--color-accent)]
+                           transition-colors active:scale-[0.96]"
+              >
+                <s.icon size={20} weight="regular" />
+              </a>
+            ))}
           </div>
         </div>
 
