@@ -29,9 +29,10 @@ export const projects = [
     featured: true,
   },
   {
-    title: 'Path-Finder',
-    description: 'Interactive visualization of graph traversal algorithms including Dijkstra, A*, BFS, and DFS with real-time animation on a grid canvas.',
-    stack: ['TypeScript', 'React'],
+    title: 'Automation Proposal',
+    description: 'End-to-end pipeline that segments 183,245 desktop-activity events with a gradient-boosting model (F1 0.905), finds which processes take the most time, and automates the biggest one with a human-in-the-loop Playwright bot. Includes a Gemini agent that triages leave applications.',
+    stack: ['Python', 'scikit-learn', 'Playwright', 'PaddleOCR', 'Gemini'],
+    repo: 'https://github.com/NeelMoradiya196/automation-proposal',
   },
   {
     title: 'Chatroom',
