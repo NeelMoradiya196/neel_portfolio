@@ -78,7 +78,7 @@ export default function Hero() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping motion-reduce:hidden" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
               </span>
-              Open to Internships
+              Open to internships in Data Science &amp; ML
             </a>
           </div>
 
