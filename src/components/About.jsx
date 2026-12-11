@@ -1,10 +1,10 @@
 import ScrollReveal from './ScrollReveal'
-import { GraduationCap, Brain, ChartLineUp } from '@phosphor-icons/react'
+import { GraduationCap, Brain, TreeStructure } from '@phosphor-icons/react'
 
 const highlights = [
   { icon: GraduationCap, label: 'Pre-Final Year B.Tech IT', detail: 'KJ Somaiya Institute of Technology' },
   { icon: Brain, label: 'Data Science, ML & AI', detail: 'Python, EDA, Predictive Modeling' },
-  { icon: ChartLineUp, label: 'Real Datasets', detail: 'Exploration & Pattern Discovery' },
+  { icon: TreeStructure, label: 'Python & ML Pipelines', detail: 'Pandas, NumPy, PyTorch, TensorFlow' },
 ]
 
 export default function About() {
