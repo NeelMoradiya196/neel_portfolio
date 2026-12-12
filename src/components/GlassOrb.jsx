@@ -1,10 +1,28 @@
 import { useEffect, useRef } from 'react'
 
-// Technologies shown on the sphere
+// Technologies shown on the sphere, coloured by category (hue in degrees)
+const AMBER = 38 // languages
+const VIOLET = 268 // machine learning & data
+const PINK = 325 // generative AI
+const GREEN = 152 // build & tools
+
 const LABELS = [
-  'Python', 'TypeScript', 'JavaScript', 'scikit-learn', 'Gemini', 'RAG',
-  'LLM Agents', 'NLP', 'k-means', 'PaddleOCR', 'Playwright', 'React',
-  'IoT', 'Machine Learning', 'Data Science', 'EDA',
+  { text: 'Python', hue: AMBER },
+  { text: 'TypeScript', hue: AMBER },
+  { text: 'JavaScript', hue: AMBER },
+  { text: 'scikit-learn', hue: VIOLET },
+  { text: 'Gemini', hue: PINK },
+  { text: 'RAG', hue: PINK },
+  { text: 'LLM Agents', hue: PINK },
+  { text: 'NLP', hue: VIOLET },
+  { text: 'k-means', hue: VIOLET },
+  { text: 'PaddleOCR', hue: VIOLET },
+  { text: 'Playwright', hue: GREEN },
+  { text: 'React', hue: GREEN },
+  { text: 'IoT', hue: GREEN },
+  { text: 'Machine Learning', hue: VIOLET },
+  { text: 'Data Science', hue: VIOLET },
+  { text: 'EDA', hue: VIOLET },
 ]
 const DOT_COUNT = 460
 
@@ -31,10 +49,19 @@ export default function GlassOrb() {
     const ctx = canvas.getContext('2d')
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    const dots = spherePoints(DOT_COUNT).map((p) => ({ ...p, ox: 0, oy: 0, vx: 0, vy: 0 }))
+    // Each dot gets a starting hue from its position, so the sphere is a rainbow gradient
+    const dots = spherePoints(DOT_COUNT).map((p) => ({
+      ...p,
+      hue: ((p.y + 1) * 120 + p.x * 50 + 200) % 360,
+      ox: 0,
+      oy: 0,
+      vx: 0,
+      vy: 0,
+    }))
     const labels = spherePoints(LABELS.length, 0.3).map((p, i) => ({
       ...p,
-      text: LABELS[i],
+      text: LABELS[i].text,
+      hue: LABELS[i].hue,
       ox: 0,
       oy: 0,
       vx: 0,
@@ -43,22 +70,19 @@ export default function GlassOrb() {
 
     let size = 0
     let dpr = 1
-    let colors = { accent: '#38bdf8', ink: '#e2e8f0' }
+    let light = false
     let font = 'system-ui, sans-serif'
     let ay = 0 // spin
     let ax = 0 // tilt
     let targetAx = 0
     let spin = 0.0035
+    let hueShift = 0
     const pointer = { x: 0, y: 0, active: false }
     let raf = 0
     let visible = true
 
     const readTheme = () => {
-      const cs = getComputedStyle(document.documentElement)
-      colors = {
-        accent: cs.getPropertyValue('--color-accent').trim() || colors.accent,
-        ink: cs.getPropertyValue('--color-ink').trim() || colors.ink,
-      }
+      light = document.documentElement.classList.contains('tone-light')
       font = getComputedStyle(document.body).fontFamily || font
     }
 
@@ -112,16 +136,24 @@ export default function GlassOrb() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, size, size)
 
-      // Faint glass body + rim
-      const g = ctx.createRadialGradient(size * 0.4, size * 0.36, size * 0.05, size / 2, size / 2, size * 0.46)
-      g.addColorStop(0, colors.accent + '26')
-      g.addColorStop(1, colors.accent + '08')
+      const center = size / 2
+      const radius = size * 0.37
+
+      // Faint multicolour glass body + rim
+      const body = ctx.createRadialGradient(size * 0.4, size * 0.36, size * 0.04, center, center, radius * 1.1)
+      body.addColorStop(0, light ? '#7c3aed1a' : '#a78bfa2e')
+      body.addColorStop(0.6, light ? '#0891b20f' : '#22d3ee14')
+      body.addColorStop(1, light ? '#db277708' : '#f472b60a')
       ctx.beginPath()
-      ctx.arc(size / 2, size / 2, size * 0.37, 0, Math.PI * 2)
-      ctx.fillStyle = g
+      ctx.arc(center, center, radius, 0, Math.PI * 2)
+      ctx.fillStyle = body
       ctx.fill()
-      ctx.lineWidth = 1
-      ctx.strokeStyle = colors.accent + '40'
+      const rim = ctx.createLinearGradient(0, 0, size, size)
+      rim.addColorStop(0, light ? '#0891b299' : '#22d3ee80')
+      rim.addColorStop(0.5, light ? '#7c3aed99' : '#a78bfa80')
+      rim.addColorStop(1, light ? '#db277799' : '#f472b680')
+      ctx.lineWidth = 1.2
+      ctx.strokeStyle = rim
       ctx.stroke()
 
       // Collect everything, sort back-to-front so the front is drawn last
@@ -129,29 +161,53 @@ export default function GlassOrb() {
       for (const d of dots) {
         const { sx, sy, depth } = project(d)
         flutter(d, sx, sy, 9)
-        drawn.push({ kind: 'dot', x: sx + d.ox, y: sy + d.oy, depth })
+        drawn.push({
+          kind: 'dot',
+          x: sx + d.ox,
+          y: sy + d.oy,
+          depth,
+          hue: d.hue + hueShift,
+          lift: Math.min(1, Math.hypot(d.ox, d.oy) / 14),
+        })
       }
       for (const l of labels) {
         const { sx, sy, depth } = project(l)
         flutter(l, sx, sy, 4)
-        drawn.push({ kind: 'label', x: sx + l.ox, y: sy + l.oy, depth, text: l.text })
+        drawn.push({
+          kind: 'label',
+          x: sx + l.ox,
+          y: sy + l.oy,
+          depth,
+          hue: l.hue,
+          text: l.text,
+          lift: Math.min(1, Math.hypot(l.ox, l.oy) / 14),
+        })
       }
       drawn.sort((a, b) => a.depth - b.depth)
 
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
       for (const it of drawn) {
+        const hue = Math.round(it.hue) % 360
         if (it.kind === 'dot') {
-          ctx.globalAlpha = 0.12 + it.depth * 0.78
-          ctx.fillStyle = colors.accent
+          // Dots pushed by the cursor glow brighter and grow a little
+          ctx.globalAlpha = Math.min(1, 0.26 + it.depth * 0.7 + it.lift * 0.5)
+          ctx.fillStyle = light
+            ? `hsl(${hue} 80% ${46 - it.lift * 8}%)`
+            : `hsl(${hue} 92% ${64 + it.lift * 14}%)`
           ctx.beginPath()
-          ctx.arc(it.x, it.y, 0.9 + it.depth * 1.7, 0, Math.PI * 2)
+          ctx.arc(it.x, it.y, 1.1 + it.depth * 1.8 + it.lift * 1.6, 0, Math.PI * 2)
           ctx.fill()
         } else {
-          ctx.globalAlpha = 0.12 + it.depth * 0.88
-          ctx.fillStyle = colors.ink
-          ctx.font = `600 ${Math.round(10 + it.depth * 6)}px ${font}`
+          ctx.globalAlpha = Math.min(1, 0.4 + it.depth * 0.6 + it.lift * 0.3)
+          ctx.fillStyle = light ? `hsl(${hue} 78% 36%)` : `hsl(${hue} 95% 74%)`
+          ctx.font = `600 ${Math.round(10 + it.depth * 6 + it.lift * 2)}px ${font}`
+          if (!light && it.depth > 0.45) {
+            ctx.shadowColor = `hsl(${hue} 95% 60%)`
+            ctx.shadowBlur = 10 * it.depth
+          }
           ctx.fillText(it.text, it.x, it.y)
+          ctx.shadowBlur = 0
         }
       }
       ctx.globalAlpha = 1
@@ -161,6 +217,7 @@ export default function GlassOrb() {
       raf = requestAnimationFrame(frame)
       if (!visible) return
       if (!reduceMotion) {
+        hueShift += 0.25 // colours slowly drift around the sphere
         if (pointer.active) {
           // Hovering: spin follows the cursor's side, sphere tilts toward its height
           const nx = (pointer.x - size / 2) / (size / 2)
@@ -206,7 +263,7 @@ export default function GlassOrb() {
       visible = entry.isIntersecting
     })
     io.observe(wrap)
-    // Re-read colours when the light/dark theme is toggled
+    // Re-read the theme when the light/dark toggle is used
     const mo = new MutationObserver(() => {
       readTheme()
       if (reduceMotion) draw()
@@ -230,12 +287,16 @@ export default function GlassOrb() {
 
   return (
     <div ref={wrapRef} className="relative size-[clamp(280px,31vw,460px)] sunrise">
-      {/* Soft glow behind the sphere */}
+      {/* Soft multicolour glow behind the sphere */}
       <div
-        className="absolute inset-[8%] rounded-full pointer-events-none"
+        className="absolute inset-[6%] rounded-full pointer-events-none opacity-80"
         style={{
-          background: 'radial-gradient(circle, #38bdf829 0%, #38bdf80f 55%, transparent 72%)',
-          filter: 'blur(18px)',
+          background: `
+            radial-gradient(circle at 28% 30%, #22d3ee47 0%, transparent 52%),
+            radial-gradient(circle at 74% 34%, #f472b633 0%, transparent 50%),
+            radial-gradient(circle at 56% 76%, #a78bfa47 0%, transparent 55%)
+          `,
+          filter: 'blur(22px)',
         }}
       />
       <canvas
