@@ -41,11 +41,19 @@ export default function Hero() {
 
           {/* Headline */}
           <h1 className="text-[clamp(3.25rem,10vw,8.5rem)] font-semibold tracking-[-0.05em] leading-[0.86] flex flex-wrap gap-x-[0.22em]">
-            <span className="mask-word">
-              <span className="hero-word" style={{ '--w': 0 }}>Neel</span>
+            <span className="mask-word basis-full mb-4 sm:mb-5">
+              <span
+                className="hero-word text-[clamp(1.5rem,3.4vw,2.75rem)] font-medium tracking-[-0.02em] leading-[1.15] text-[var(--color-accent)]"
+                style={{ '--w': 0 }}
+              >
+                Hi, I&rsquo;m
+              </span>
             </span>
             <span className="mask-word">
-              <span className="hero-word" style={{ '--w': 1 }}>Moradiya</span>
+              <span className="hero-word" style={{ '--w': 1 }}>Neel</span>
+            </span>
+            <span className="mask-word">
+              <span className="hero-word" style={{ '--w': 2 }}>Moradiya</span>
             </span>
           </h1>
 
