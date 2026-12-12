@@ -1,5 +1,5 @@
+import { useEffect, useRef, useState } from 'react'
 import ScrollReveal from './ScrollReveal'
-import { useInView } from '../hooks/useInView'
 
 const events = [
   {
@@ -49,18 +49,18 @@ const events = [
   },
 ]
 
-function TimelineItem({ event }) {
-  const [ref, isInView] = useInView()
+// Vertical centre of a dot, measured from the top of its row (mt-1.5 + half of size-3.5)
+const DOT_CENTER = 13
 
+function TimelineItem({ event, active, itemRef }) {
   return (
     <div
-      ref={ref}
-      className={`relative grid grid-cols-[2rem_1fr] gap-3 sm:gap-4 pb-12 last:pb-0 ${isInView ? 'is-shown' : ''}`}
+      ref={itemRef}
+      className={`relative grid grid-cols-[2rem_1fr] gap-3 sm:gap-4 pb-12 last:pb-0 ${active ? 'is-shown' : ''}`}
     >
-      {/* Dot + Line */}
-      <div className="flex flex-col items-center">
-        <div className="timeline-dot size-3.5 rounded-full border-2 border-[var(--color-line)] bg-[var(--color-paper)] mt-1.5 shrink-0" />
-        <div className="w-px flex-1 bg-[var(--color-line)] mt-2" />
+      {/* Dot (the line itself is drawn once for the whole list) */}
+      <div className="flex justify-center">
+        <div className="timeline-dot relative z-10 size-3.5 rounded-full border-2 border-[var(--color-line)] bg-[var(--color-paper)] mt-1.5 shrink-0" />
       </div>
 
       {/* Three columns: when / what / details */}
@@ -112,6 +112,47 @@ function TimelineItem({ event }) {
 }
 
 export default function Timeline() {
+  const wrapRef = useRef(null)
+  const itemRefs = useRef([])
+  const [offsets, setOffsets] = useState([])
+  const [raw, setRaw] = useState(-1)
+
+  useEffect(() => {
+    let raf = 0
+
+    const update = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const wrap = wrapRef.current
+        if (!wrap) return
+        const top = wrap.getBoundingClientRect().top
+        // The line fills down to a point 60% of the way down the screen
+        setRaw(window.innerHeight * 0.6 - (top + DOT_CENTER))
+      })
+    }
+
+    const measure = () => {
+      setOffsets(itemRefs.current.map((el) => (el ? el.offsetTop : 0)))
+      update()
+    }
+
+    measure()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', measure)
+    const ro = new ResizeObserver(measure)
+    if (wrapRef.current) ro.observe(wrapRef.current)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', measure)
+      ro.disconnect()
+    }
+  }, [])
+
+  const trackHeight = offsets.length ? offsets[offsets.length - 1] : 0
+  const fill = Math.min(Math.max(raw, 0), trackHeight)
+
   return (
     <section id="experience" className="py-10 md:py-12">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
@@ -119,9 +160,26 @@ export default function Timeline() {
           <h2 className="text-3xl md:text-5xl font-semibold tracking-tight">Experience</h2>
         </ScrollReveal>
 
-        <div className="mt-10">
-          {events.map((event) => (
-            <TimelineItem key={event.title + event.period} event={event} />
+        <div ref={wrapRef} className="relative mt-10">
+          {/* Line: grey track + blue fill that grows as you scroll */}
+          <div
+            aria-hidden="true"
+            className="absolute w-px bg-[var(--color-line)]"
+            style={{ left: 'calc(1rem - 0.5px)', top: DOT_CENTER, height: trackHeight }}
+          >
+            <div
+              className="w-full bg-[var(--color-accent)]"
+              style={{ height: fill, boxShadow: '0 0 10px #38bdf8b3' }}
+            />
+          </div>
+
+          {events.map((event, i) => (
+            <TimelineItem
+              key={event.title + event.period}
+              event={event}
+              active={raw >= (offsets[i] ?? Infinity)}
+              itemRef={(el) => (itemRefs.current[i] = el)}
+            />
           ))}
         </div>
       </div>
